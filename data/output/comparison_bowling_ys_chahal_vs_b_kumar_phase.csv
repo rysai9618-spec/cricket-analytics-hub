@@ -1,0 +1,7 @@
+player_id,bowler,phase,phase_order,balls,runs_conceded,wickets,dot_balls,fours_conceded,sixes_conceded,wides,noballs,economy,average,strike_rate,dot_pct,boundary_pct
+57ee1fde,YS Chahal,Middle,2,2960,3823,149,960,213,179,107,8,7.75,25.66,19.87,32.43,50.38
+2e81a32d,B Kumar,Death,3,1605,2489,118,419,205,95,74,7,9.3,21.09,13.6,26.11,55.85
+2e81a32d,B Kumar,Powerplay,1,2543,2778,97,1357,342,73,106,5,6.55,28.64,26.22,53.36,65.01
+57ee1fde,YS Chahal,Death,3,673,1064,66,188,49,69,28,4,9.49,16.12,10.2,27.93,57.33
+57ee1fde,YS Chahal,Powerplay,1,404,530,18,171,55,23,4,1,7.87,29.44,22.44,42.33,67.55
+2e81a32d,B Kumar,Middle,2,452,646,11,121,60,18,12,1,8.58,58.73,41.09,26.77,53.87

@@ -1,0 +1,5 @@
+player_id,batter,situation,innings,runs,balls_faced,dismissals,fours,sixes,dot_balls,fifties,hundreds,ducks,highest_score,average,strike_rate,boundary_pct,dot_pct
+740742ef,RG Sharma,Batting first,141,3880,2848,131,362,168,1053,26,1,12,109,29.62,136.24,63.3,36.97
+740742ef,RG Sharma,Chasing,135,3449,2666,114,299,156,1033,23,1,7,105,30.25,129.37,61.82,38.75
+ba607b88,V Kohli,Batting first,142,4961,3732,129,421,172,1192,38,6,5,113,38.46,132.93,54.75,31.94
+ba607b88,V Kohli,Chasing,133,4375,3194,102,424,145,1066,30,3,7,108,42.89,136.98,58.65,33.38

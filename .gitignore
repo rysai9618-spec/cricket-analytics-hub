@@ -1,0 +1,53 @@
+# ---- Virtual environments ----
+.venv/
+venv/
+env/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Notebooks ----
+.ipynb_checkpoints/
+
+# ---- Secrets ----
+.env
+
+# ---- Raw data (download via scripts/download_data.py) ----
+data/raw/*.zip
+data/raw/ipl_json/
+data/raw/*.csv
+data/interim/
+
+# ---- Large generated data (regenerate via scripts/run_pipeline.py) ----
+# Small aggregated outputs in data/output/ ARE tracked on purpose.
+data/processed/cleaned_deliveries.csv
+data/processed/deliveries_enriched.csv
+
+# The ball-by-ball Power BI export is large (~27 MB); regenerate via
+# scripts/export_powerbi.py. The other Power BI tables are small and tracked.
+data/output/powerbi/fact_deliveries.csv
+
+# ---- Logs ----
+*.log
+
+# ---- Tooling ----
+.commandcode/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# ---- Keep folder structure in git ----
+!**/.gitkeep

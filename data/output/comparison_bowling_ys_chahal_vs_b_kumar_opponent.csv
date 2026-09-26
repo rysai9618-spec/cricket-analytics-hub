@@ -1,0 +1,26 @@
+player_id,bowler,opponent,innings,balls,runs_conceded,wickets,dot_balls,maidens,wides,noballs,economy,average,strike_rate,dot_pct,overs
+2e81a32d,B Kumar,Punjab Kings,26,568,714,36,241,1,11,1,7.54,19.83,15.78,42.43,94.4
+2e81a32d,B Kumar,Kolkata Knight Riders,31,678,906,33,275,1,32,5,8.02,27.45,20.55,40.56,113.0
+2e81a32d,B Kumar,Delhi Capitals,25,588,723,29,251,1,35,1,7.38,24.93,20.28,42.69,98.0
+2e81a32d,B Kumar,Mumbai Indians,23,498,595,27,221,2,23,0,7.17,22.04,18.44,44.38,83.0
+2e81a32d,B Kumar,Rajasthan Royals,21,483,707,20,193,1,19,3,8.78,35.35,24.15,39.96,80.3
+2e81a32d,B Kumar,Royal Challengers Bengaluru,23,497,685,18,203,0,18,1,8.27,38.06,27.61,40.85,82.5
+2e81a32d,B Kumar,Chennai Super Kings,23,512,629,17,222,5,14,2,7.37,37.0,30.12,43.36,85.2
+2e81a32d,B Kumar,Gujarat Titans,9,216,266,16,86,0,14,0,7.39,16.62,13.5,39.81,36.0
+2e81a32d,B Kumar,Gujarat Lions,5,116,130,12,46,1,5,0,6.72,10.83,9.67,39.66,19.2
+2e81a32d,B Kumar,Lucknow Super Giants,7,156,193,7,55,0,7,0,7.42,27.57,22.29,35.26,26.0
+2e81a32d,B Kumar,Sunrisers Hyderabad,5,120,160,6,46,0,7,0,8.0,26.67,20.0,38.33,20.0
+2e81a32d,B Kumar,Rising Pune Supergiants,4,90,115,3,36,2,7,0,7.67,38.33,30.0,40.0,15.0
+2e81a32d,B Kumar,Deccan Chargers,4,78,90,2,22,0,0,0,6.92,45.0,39.0,28.21,13.0
+57ee1fde,YS Chahal,Kolkata Knight Riders,23,516,685,33,184,0,21,0,7.97,20.76,15.64,35.66,86.0
+57ee1fde,YS Chahal,Punjab Kings,21,445,607,32,144,0,19,1,8.18,18.97,13.91,32.36,74.1
+57ee1fde,YS Chahal,Mumbai Indians,23,528,732,31,186,1,16,0,8.32,23.61,17.03,35.23,88.0
+57ee1fde,YS Chahal,Sunrisers Hyderabad,24,553,747,30,169,0,16,1,8.1,24.9,18.43,30.56,92.1
+57ee1fde,YS Chahal,Chennai Super Kings,20,426,504,24,155,2,12,3,7.1,21.0,17.75,36.38,71.0
+57ee1fde,YS Chahal,Delhi Capitals,21,451,623,23,146,0,15,2,8.29,27.09,19.61,32.37,75.1
+57ee1fde,YS Chahal,Rajasthan Royals,15,309,343,21,117,1,11,3,6.66,16.33,14.71,37.86,51.3
+57ee1fde,YS Chahal,Royal Challengers Bengaluru,11,252,351,11,71,0,9,1,8.36,31.91,22.91,28.17,42.0
+57ee1fde,YS Chahal,Lucknow Super Giants,9,210,337,11,53,0,7,0,9.63,30.64,19.09,25.24,35.0
+57ee1fde,YS Chahal,Gujarat Lions,5,114,154,8,37,0,2,2,8.11,19.25,14.25,32.46,19.0
+57ee1fde,YS Chahal,Gujarat Titans,9,191,260,8,45,0,5,0,8.17,32.5,23.88,23.56,31.5
+57ee1fde,YS Chahal,Rising Pune Supergiants,3,42,74,1,12,0,6,0,10.57,74.0,42.0,28.57,7.0

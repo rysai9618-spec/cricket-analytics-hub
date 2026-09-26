@@ -1,0 +1,132 @@
+// ===========================================================================
+// Cricket Analytics Hub - DAX measures
+// ===========================================================================
+// Paste these into a blank "Measures" table once the CSV/MYSQL tables are
+// loaded. Formulas mirror the definitions in reports/metric_definitions.md, so
+// a Power BI number and a Python number are the same number.
+//
+// Conventions:
+//   * super-over deliveries are already excluded from fact_team_innings and the
+//     agg_* tables; fact_deliveries keeps them and carries is_super_over, so
+//     filter is_super_over = 0 on any page that must exclude them
+//   * DIVIDE() is used everywhere a denominator can be zero, so a measure
+//     returns blank instead of infinity
+//   * measures are context-aware: [Run Rate] sliced by phase is the phase run
+//     rate, sliced by season is the season run rate
+// ===========================================================================
+
+
+// ---------------------------------------------------------------------------
+// Base counts and totals  (fact_deliveries / fact_matches)
+// ---------------------------------------------------------------------------
+
+Total Matches = DISTINCTCOUNT ( fact_matches[match_id] )
+
+Total Deliveries = COUNTROWS ( fact_deliveries )
+
+Total Runs = SUM ( fact_deliveries[runs_total] )
+
+Runs Off Bat = SUM ( fact_deliveries[runs_off_bat] )
+
+Legal Balls = SUM ( fact_deliveries[is_legal_delivery] )
+
+Wickets Lost = SUM ( fact_deliveries[is_batter_dismissal] )
+
+Fours = SUM ( fact_deliveries[is_boundary_4] )
+
+Sixes = SUM ( fact_deliveries[is_boundary_6] )
+
+Boundaries = [Fours] + [Sixes]
+
+Dot Balls = SUM ( fact_deliveries[is_dot_ball] )
+
+Run Rate = DIVIDE ( [Total Runs], [Legal Balls] ) * 6
+
+Runs per Match = DIVIDE ( [Total Runs], [Total Matches] )
+
+Boundary % = DIVIDE ( [Fours] * 4 + [Sixes] * 6, [Runs Off Bat] ) * 100
+
+Dot Ball % = DIVIDE ( [Dot Balls], [Legal Balls] ) * 100
+
+
+// ---------------------------------------------------------------------------
+// Batting  (fact_deliveries, sliced by the Batter dimension)
+// ---------------------------------------------------------------------------
+
+Batter Runs = SUM ( fact_deliveries[runs_off_bat] )
+
+Balls Faced = SUM ( fact_deliveries[is_ball_faced] )
+
+Batter Dismissals = SUM ( fact_deliveries[is_batter_dismissal] )
+
+Batting Average = DIVIDE ( [Batter Runs], [Batter Dismissals] )
+
+Batting Strike Rate = DIVIDE ( [Batter Runs], [Balls Faced] ) * 100
+
+Batting Dot % = DIVIDE ( [Dot Balls], [Balls Faced] ) * 100
+
+
+// ---------------------------------------------------------------------------
+// Bowling  (fact_deliveries, sliced by the Bowler dimension)
+// ---------------------------------------------------------------------------
+
+Bowler Runs Conceded = SUM ( fact_deliveries[bowler_runs] )
+
+Bowler Balls = SUM ( fact_deliveries[is_legal_delivery] )
+
+Bowler Wickets = SUM ( fact_deliveries[is_bowler_wicket] )
+
+Bowling Economy = DIVIDE ( [Bowler Runs Conceded], [Bowler Balls] ) * 6
+
+Bowling Average = DIVIDE ( [Bowler Runs Conceded], [Bowler Wickets] )
+
+Bowling Strike Rate = DIVIDE ( [Bowler Balls], [Bowler Wickets] )
+
+Bowling Dot % = DIVIDE ( [Dot Balls], [Bowler Balls] ) * 100
+
+
+// ---------------------------------------------------------------------------
+// Career summaries  (pre-aggregated tables, for fast leaderboards)
+// ---------------------------------------------------------------------------
+
+Career Runs = SUM ( agg_batting_summary[runs] )
+
+Career Batting Average = DIVIDE ( SUM ( agg_batting_summary[runs] ), SUM ( agg_batting_summary[dismissals] ) )
+
+Career Strike Rate = DIVIDE ( SUM ( agg_batting_summary[runs] ), SUM ( agg_batting_summary[balls_faced] ) ) * 100
+
+Career Wickets = SUM ( agg_bowling_summary[wickets] )
+
+Career Economy = DIVIDE ( SUM ( agg_bowling_summary[runs_conceded] ), SUM ( agg_bowling_summary[balls] ) ) * 6
+
+
+// ---------------------------------------------------------------------------
+// Team  (fact_team_innings - grain: one row per team per innings)
+// ---------------------------------------------------------------------------
+
+Team Innings = COUNTROWS ( fact_team_innings )
+
+Team Runs = SUM ( fact_team_innings[runs] )
+
+Team Wins = SUM ( fact_team_innings[won] )
+
+Decided Innings = CALCULATE ( [Team Innings], fact_team_innings[is_no_result] = 0 )
+
+Team Win % = DIVIDE ( [Team Wins], [Decided Innings] ) * 100
+
+Team Average Score = DIVIDE ( [Team Runs], [Team Innings] )
+
+Team Run Rate = DIVIDE ( SUM ( fact_team_innings[runs] ), SUM ( fact_team_innings[legal_balls] ) ) * 6
+
+Average 1st Innings Score = CALCULATE ( [Team Average Score], fact_team_innings[innings_no] = 1 )
+
+
+// ---------------------------------------------------------------------------
+// Venue  (fact_team_innings sliced by the Venue dimension)
+// ---------------------------------------------------------------------------
+
+Chasing Win % =
+DIVIDE (
+    CALCULATE ( [Team Wins], fact_team_innings[is_chase] = 1 ),
+    CALCULATE ( [Decided Innings], fact_team_innings[is_chase] = 1 )
+) * 100

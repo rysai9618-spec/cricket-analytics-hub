@@ -1,0 +1,14 @@
+Check,Value
+Matches with no result,9.0
+Tied matches,16.0
+Matches with a super over,16.0
+Curtailed matches (only one innings bowled),6.0
+Matches flagged miscounted_overs upstream,8.0
+Super-over deliveries excluded from these distributions,175.0
+Regulation innings analysed,2480.0
+Innings lasting the full 20 overs,1612.0
+"Innings ending early (all out, chase completed, or abandoned)",868.0
+"Of those, abandoned inside 3 overs in a no-result match",2.0
+Highest innings total,287.0
+Lowest innings total,2.0
+Mean wickets lost per match,11.79

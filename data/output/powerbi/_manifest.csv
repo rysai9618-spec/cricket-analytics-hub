@@ -1,0 +1,10 @@
+table,rows,columns,grain,primary_key,size_mb
+agg_batting_summary,741,15,one row per batter (career),player_id,0.04
+agg_bowling_summary,576,15,one row per bowler (career),player_id,0.03
+dim_date,6618,10,one row per calendar day,date,0.3
+dim_players,809,4,one row per player,player_id,0.03
+dim_teams,15,3,one row per franchise,team_id,0.0
+dim_venues,36,3,one row per ground,venue_id,0.0
+fact_deliveries,295732,34,one row per delivery,delivery_id,26.9
+fact_matches,1243,17,one row per match,match_id,0.08
+fact_team_innings,2480,18,one row per team per innings,match_id + innings_no + team_id,0.19

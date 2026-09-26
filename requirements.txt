@@ -1,0 +1,23 @@
+# Cricket Analytics Hub - Python dependencies
+# Data manipulation
+pandas>=2.2
+numpy>=1.26
+
+# Visualisation
+matplotlib>=3.8
+seaborn>=0.13
+
+# Database
+SQLAlchemy>=2.0
+PyMySQL>=1.1
+
+# Config / IO
+python-dotenv>=1.0
+openpyxl>=3.1
+
+# Notebooks
+jupyter>=1.0
+ipykernel>=6.29
+
+# Utility
+tqdm>=4.66

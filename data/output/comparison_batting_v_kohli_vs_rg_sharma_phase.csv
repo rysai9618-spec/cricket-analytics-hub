@@ -1,0 +1,7 @@
+player_id,batter,phase,phase_order,runs,balls_faced,fours,sixes,dot_balls,dismissals,strike_rate,boundary_pct,dot_pct
+ba607b88,V Kohli,Middle,2,4286,3407,290,137,953,99,125.8,46.24,27.97
+ba607b88,V Kohli,Powerplay,1,3477,2684,436,87,1113,81,129.55,65.17,41.47
+740742ef,RG Sharma,Middle,2,3238,2643,255,108,853,102,122.51,51.51,32.27
+740742ef,RG Sharma,Powerplay,1,2564,2028,279,123,1006,87,126.43,72.31,49.61
+ba607b88,V Kohli,Death,3,1573,835,119,93,192,63,188.38,65.73,22.99
+740742ef,RG Sharma,Death,3,1527,843,127,93,227,65,181.14,69.81,26.93

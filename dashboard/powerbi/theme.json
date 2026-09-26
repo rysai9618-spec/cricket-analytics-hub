@@ -1,0 +1,58 @@
+{
+  "name": "Cricket Analytics Hub",
+  "dataColors": [
+    "#2a6f97",
+    "#e07a5f",
+    "#81b29a",
+    "#6a4c93",
+    "#3d405b",
+    "#f2cc8f",
+    "#457b9d",
+    "#e29578"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#3d405b",
+  "tableAccent": "#2a6f97",
+  "good": "#81b29a",
+  "neutral": "#f2cc8f",
+  "bad": "#e07a5f",
+  "maximum": "#2a6f97",
+  "minimum": "#e07a5f",
+  "textClasses": {
+    "title": {
+      "fontSize": 16,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#3d405b"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#3d405b"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#3d405b"
+    },
+    "callout": {
+      "fontSize": 36,
+      "fontFace": "Segoe UI Light",
+      "color": "#2a6f97"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "fontSize": 13,
+            "fontFamily": "Segoe UI Semibold",
+            "fontColor": { "solid": { "color": "#3d405b" } },
+            "alignment": "left"
+          }
+        ]
+      }
+    }
+  }
+}

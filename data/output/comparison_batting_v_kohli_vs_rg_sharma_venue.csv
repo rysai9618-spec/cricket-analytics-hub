@@ -1,0 +1,64 @@
+player_id,batter,venue,innings,runs,balls_faced,dismissals,fours,sixes,dot_balls,fifties,hundreds,ducks,highest_score,average,strike_rate,boundary_pct,dot_pct
+740742ef,RG Sharma,Wankhede Stadium,90,2632,1877,76,240,124,685,19,1,6,105,34.63,140.22,64.74,36.49
+740742ef,RG Sharma,Rajiv Gandhi International Stadium,19,590,411,15,62,24,150,5,0,0,76,39.33,143.55,66.44,36.5
+740742ef,RG Sharma,Eden Gardens,15,500,362,12,52,21,136,3,1,1,109,41.67,138.12,66.8,37.57
+740742ef,RG Sharma,Arun Jaitley Stadium,17,489,364,16,44,20,127,3,0,0,73,30.56,134.34,60.53,34.89
+740742ef,RG Sharma,MA Chidambaram Stadium,16,364,298,15,28,15,111,2,0,3,67,24.27,122.15,55.49,37.25
+740742ef,RG Sharma,Sheikh Zayed Stadium,10,323,253,10,28,14,102,2,0,0,80,32.3,127.67,60.68,40.32
+740742ef,RG Sharma,Maharashtra Cricket Association Stadium,8,241,190,6,24,8,73,2,0,0,85,40.17,126.84,59.75,38.42
+740742ef,RG Sharma,M Chinnaswamy Stadium,12,235,193,12,23,9,81,1,0,2,57,19.58,121.76,62.13,41.97
+740742ef,RG Sharma,Dubai International Cricket Stadium,8,181,147,8,15,8,59,2,0,1,68,22.62,123.13,59.67,40.14
+740742ef,RG Sharma,Punjab Cricket Association IS Bindra Stadium,8,181,125,8,16,7,42,2,0,2,50,22.62,144.8,58.56,33.6
+740742ef,RG Sharma,Narendra Modi Stadium,8,158,114,8,16,8,45,0,0,1,49,19.75,138.6,70.89,39.47
+740742ef,RG Sharma,Vidarbha Cricket Association Stadium,3,132,105,3,15,2,38,2,0,0,73,44.0,125.71,54.55,36.19
+740742ef,RG Sharma,Dr. Y.S. Rajasekhara Reddy ACA-VDCA Cricket Stadium,4,124,98,3,7,8,36,1,0,0,73,41.33,126.53,61.29,36.73
+740742ef,RG Sharma,Brabourne Stadium,5,121,96,5,13,4,40,0,0,0,43,24.2,126.04,62.81,41.67
+740742ef,RG Sharma,Himachal Pradesh Cricket Association Stadium,3,118,89,2,8,6,30,1,0,0,68,59.0,132.58,57.63,33.71
+740742ef,RG Sharma,Maharaja Yadavindra Singh International Cricket Stadium,2,117,75,2,11,7,27,1,0,0,81,58.5,156.0,73.5,36.0
+740742ef,RG Sharma,Sawai Mansingh Stadium,8,108,107,8,14,1,50,1,0,1,53,13.5,100.93,57.41,46.73
+740742ef,RG Sharma,New Wanderers Stadium,3,98,62,2,7,6,21,0,0,0,42,49.0,158.06,65.31,33.87
+740742ef,RG Sharma,Barabati Stadium,3,97,77,3,7,5,32,1,0,0,51,32.33,125.97,59.79,41.56
+740742ef,RG Sharma,Newlands,2,88,62,1,4,7,26,1,0,0,52,88.0,141.94,65.91,41.94
+740742ef,RG Sharma,Dr DY Patil Sports Academy,9,86,87,9,5,3,38,0,0,2,45,9.56,98.85,44.19,43.68
+740742ef,RG Sharma,SuperSport Park,4,72,79,3,5,1,30,0,0,0,38,24.0,91.14,36.11,37.97
+740742ef,RG Sharma,Sharjah Cricket Stadium,5,43,40,5,2,3,21,0,0,0,22,8.6,107.5,60.47,52.5
+740742ef,RG Sharma,Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium,2,41,30,2,2,3,11,0,0,0,37,20.5,136.67,63.41,36.67
+740742ef,RG Sharma,St George's Park,1,38,32,1,2,2,10,0,0,0,38,38.0,118.75,52.63,31.25
+740742ef,RG Sharma,Green Park,1,30,17,1,4,2,9,0,0,0,30,30.0,176.47,93.33,52.94
+740742ef,RG Sharma,Kingsmead,3,27,31,3,1,1,13,0,0,0,18,9.0,87.1,37.04,41.94
+740742ef,RG Sharma,Holkar Cricket Stadium,1,24,15,0,1,2,4,0,0,0,24,,160.0,66.67,26.67
+740742ef,RG Sharma,Shaheed Veer Narayan Singh International Stadium,1,22,10,1,2,2,4,0,0,0,22,22.0,220.0,90.91,40.0
+740742ef,RG Sharma,Buffalo Park,1,21,20,1,2,1,10,0,0,0,21,21.0,105.0,66.67,50.0
+740742ef,RG Sharma,De Beers Diamond Oval,2,18,29,2,1,0,14,0,0,0,9,9.0,62.07,22.22,48.28
+740742ef,RG Sharma,Barsapara Cricket Stadium,1,5,6,1,0,0,3,0,0,0,5,5.0,83.33,0.0,50.0
+740742ef,RG Sharma,Saurashtra Cricket Association Stadium,1,5,13,1,0,0,8,0,0,0,5,5.0,38.46,0.0,61.54
+ba607b88,V Kohli,M Chinnaswamy Stadium,96,3448,2377,84,317,148,786,26,4,5,113,41.05,145.06,62.53,33.07
+ba607b88,V Kohli,Wankhede Stadium,20,691,502,15,57,26,145,7,0,1,92,46.07,137.65,55.57,28.88
+ba607b88,V Kohli,Arun Jaitley Stadium,12,557,394,8,56,16,109,7,0,0,99,69.62,141.37,57.45,27.66
+ba607b88,V Kohli,Rajiv Gandhi International Stadium,12,501,374,11,45,20,135,3,1,0,100,45.55,133.96,59.88,36.1
+ba607b88,V Kohli,Eden Gardens,13,430,321,10,34,16,106,2,1,1,100,43.0,133.96,53.95,33.02
+ba607b88,V Kohli,MA Chidambaram Stadium,14,414,375,14,29,10,138,2,0,0,58,29.57,110.4,42.51,36.8
+ba607b88,V Kohli,Narendra Modi Stadium,9,365,257,6,32,13,70,3,0,0,75,60.83,142.02,56.44,27.24
+ba607b88,V Kohli,Dubai International Cricket Stadium,12,328,269,11,16,11,82,3,0,1,90,29.82,121.93,39.63,30.48
+ba607b88,V Kohli,Sawai Mansingh Stadium,10,324,275,7,30,7,94,1,1,0,113,46.29,117.82,50.0,34.18
+ba607b88,V Kohli,Sharjah Cricket Stadium,8,285,233,6,23,5,64,1,0,0,53,47.5,122.32,42.81,27.47
+ba607b88,V Kohli,Maharashtra Cricket Association Stadium,9,276,249,9,26,4,90,2,0,0,80,30.67,110.84,46.38,36.14
+ba607b88,V Kohli,Punjab Cricket Association IS Bindra Stadium,8,246,196,8,27,3,65,2,0,0,67,30.75,125.51,51.22,33.16
+ba607b88,V Kohli,Himachal Pradesh Cricket Association Stadium,4,204,120,4,18,10,32,2,0,0,92,51.0,170.0,64.71,26.67
+ba607b88,V Kohli,Sheikh Zayed Stadium,8,165,148,6,16,3,59,1,0,0,72,27.5,111.49,49.7,39.86
+ba607b88,V Kohli,Saurashtra Cricket Association Stadium,2,164,113,1,18,2,27,1,1,0,100,164.0,145.13,51.22,23.89
+ba607b88,V Kohli,Shaheed Veer Narayan Singh International Stadium,3,159,106,1,17,3,24,1,1,1,105,159.0,150.0,54.09,22.64
+ba607b88,V Kohli,Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium,4,128,87,4,20,1,28,1,0,1,54,32.0,147.13,67.19,32.18
+ba607b88,V Kohli,Brabourne Stadium,4,95,80,4,8,4,34,1,0,1,58,23.75,118.75,58.95,42.5
+ba607b88,V Kohli,Maharaja Yadavindra Singh International Cricket Stadium,2,85,66,1,9,1,19,1,0,0,73,85.0,128.79,49.41,28.79
+ba607b88,V Kohli,Kingsmead,4,75,64,4,7,3,27,0,0,0,38,18.75,117.19,61.33,42.19
+ba607b88,V Kohli,Dr DY Patil Sports Academy,5,63,47,4,4,2,14,0,0,1,41,15.75,134.04,44.44,29.79
+ba607b88,V Kohli,JSCA International Stadium Complex,3,56,52,3,4,2,22,0,0,0,27,18.67,107.69,50.0,42.31
+ba607b88,V Kohli,Newlands,2,53,40,2,7,0,15,1,0,0,50,26.5,132.5,52.83,37.5
+ba607b88,V Kohli,St George's Park,3,53,59,3,5,1,28,0,0,0,22,17.67,89.83,49.06,47.46
+ba607b88,V Kohli,Holkar Cricket Stadium,1,48,28,0,6,2,8,0,0,0,48,,171.43,75.0,28.57
+ba607b88,V Kohli,SuperSport Park,2,34,31,1,1,2,12,0,0,0,19,34.0,109.68,47.06,38.71
+ba607b88,V Kohli,Barsapara Cricket Stadium,1,32,16,1,7,0,5,0,0,0,32,32.0,200.0,87.5,31.25
+ba607b88,V Kohli,New Wanderers Stadium,2,31,25,1,2,2,10,0,0,0,24,31.0,124.0,64.52,40.0
+ba607b88,V Kohli,Nehru Stadium,1,23,18,1,4,0,8,0,0,0,23,23.0,127.78,69.57,44.44
+ba607b88,V Kohli,Vidarbha Cricket Association Stadium,1,3,4,1,0,0,2,0,0,0,3,3.0,75.0,0.0,50.0

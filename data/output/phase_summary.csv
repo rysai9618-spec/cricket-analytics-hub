@@ -1,0 +1,4 @@
+phase,phase_order,deliveries,legal_balls,runs,runs_off_bat,wickets,batter_dismissals,dot_balls,fours,sixes,wides,noballs,run_rate,dot_pct,boundary_pct,balls_per_wicket,share_of_runs_pct,share_of_balls_pct,share_of_wickets_pct
+Powerplay,1,92729,89153,120188,113240,3384,3575,41266,14415,3767,4018,373,8.09,46.29,66.78,26.35,29.94,31.34,25.14
+Middle,2,135655,131526,174283,166711,5353,5703,41777,12272,6488,4526,375,7.95,31.76,50.5,24.57,43.42,46.24,39.77
+Death,3,67173,63786,106952,101284,4723,5377,18145,7733,5508,3246,508,10.06,28.45,59.82,13.51,26.64,22.42,35.09
