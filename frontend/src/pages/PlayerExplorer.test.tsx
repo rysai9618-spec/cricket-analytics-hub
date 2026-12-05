@@ -1,0 +1,58 @@
+import { act, render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, expect, it, vi } from 'vitest';
+import { AppRoutes } from '../App';
+import { api, ApiError } from '../api/client';
+import { EMPTY_SCOPE, type ApiResponse, type PlayerProfile } from '../api/types';
+import { envelope, foundation, page, playerA, playerB, profile } from '../test/explorerFixtures';
+afterEach(()=>vi.restoreAllMocks());
+const start=(path='/players')=>render(<MemoryRouter initialEntries={[path]}><AppRoutes/></MemoryRouter>);
+it('submits literal name search, paginates on the server and resets pagination for a new search',async()=>{
+  foundation();const players=vi.spyOn(api,'players').mockImplementation(async(_scope,options)=>envelope(page([playerA,playerB],options.page,26)));
+  start();const user=userEvent.setup();await screen.findByRole('link',{name:playerA.name});
+  await user.click(screen.getByRole('button',{name:'Next page'}));
+  await waitFor(()=>expect(players).toHaveBeenLastCalledWith(EMPTY_SCOPE,expect.objectContaining({page:2}),expect.any(AbortSignal)));
+  await user.type(screen.getByRole('searchbox'),'  A_%  ');
+  await user.click(screen.getByRole('button',{name:'Search players'}));
+  await waitFor(()=>expect(players).toHaveBeenLastCalledWith(EMPTY_SCOPE,expect.objectContaining({q:'A_%',page:1}),expect.any(AbortSignal)));
+});
+it('compares two distinct players in requested order with supported performance filters and hides phase SR',async()=>{
+  foundation();vi.spyOn(api,'players').mockResolvedValue(envelope(page([playerA,playerB])));
+  const compare=vi.spyOn(api,'compare').mockResolvedValue(envelope({players:[profile(playerB),profile(playerA)]}));
+  start();const user=userEvent.setup();await screen.findByRole('link',{name:playerA.name});
+  await user.click(screen.getByRole('button',{name:`Add ${playerB.name} to comparison`}));
+  expect(compare).not.toHaveBeenCalled();
+  await user.click(screen.getByRole('button',{name:`Add ${playerA.name} to comparison`}));
+  await screen.findByRole('region',{name:'Player comparison'});
+  await waitFor(()=>expect(compare).toHaveBeenLastCalledWith([playerB.person_id,playerA.person_id],EMPTY_SCOPE,{},expect.any(AbortSignal)));
+  await user.selectOptions(screen.getByLabelText('Player phase'),'death');
+  await user.selectOptions(screen.getByLabelText('Player innings'),'2');
+  await user.selectOptions(screen.getByLabelText('Opponent'),'202');
+  await waitFor(()=>expect(compare).toHaveBeenLastCalledWith([playerB.person_id,playerA.person_id],EMPTY_SCOPE,expect.objectContaining({phase:['death'],innings_no:[2],opponent_id:202}),expect.any(AbortSignal)));
+  const region=screen.getByRole('region',{name:'Player comparison'});
+  await waitFor(()=>expect(within(region).getAllByRole('heading',{level:2}).map(h=>h.textContent)).toEqual(expect.arrayContaining([playerB.name,playerA.name])));
+  expect(within(region).queryByRole('columnheader',{name:'Strike rate'})).not.toBeInTheDocument();
+  expect(screen.queryByText(/999,999/)).not.toBeInTheDocument();
+  expect(screen.queryByRole('button',{name:`Add ${playerA.name} to comparison`})).not.toBeInTheDocument();
+  expect(screen.getByRole('button',{name:`Remove ${playerA.name} from comparison`})).toBeEnabled();
+});
+it('shows loading, a source failure and explicit recovery for a deep-linked profile',async()=>{
+  foundation();let reject!:(error:unknown)=>void;
+  const pending=new Promise<ApiResponse<PlayerProfile>>((_resolve,r)=>{reject=r;});
+  const player=vi.spyOn(api,'player').mockReturnValueOnce(pending).mockResolvedValue(envelope(profile()));
+  start('/players/aaaaaaaa?season=2008');
+  expect(screen.getByRole('status')).toHaveTextContent('Loading player record');
+  await act(async()=>reject(new ApiError('DATA_SOURCE_UNAVAILABLE','Source unavailable')));
+  expect(await screen.findByRole('alert')).toHaveTextContent('Source unavailable');
+  expect(screen.queryByRole('heading',{name:playerA.name})).not.toBeInTheDocument();
+  await userEvent.setup().click(screen.getByRole('button',{name:'Try again'}));
+  expect(await screen.findByRole('heading',{name:playerA.name})).toBeVisible();
+  expect(player).toHaveBeenLastCalledWith('aaaaaaaa',{...EMPTY_SCOPE,season:[2008]}, {},expect.any(AbortSignal));
+});
+it('renders an honest empty directory with disabled pagination',async()=>{
+  foundation();vi.spyOn(api,'players').mockResolvedValue(envelope(page([])));
+  start();expect(await screen.findByText('No matching players')).toBeVisible();
+  expect(screen.getByRole('button',{name:'Next page'})).toBeDisabled();
+  expect(screen.queryByRole('region',{name:'Player comparison'})).not.toBeInTheDocument();
+});

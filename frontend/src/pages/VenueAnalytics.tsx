@@ -1,0 +1,27 @@
+import { useState } from 'react';
+import { api, serialize } from '../api/client';
+import type { VenueOptions } from '../api/types';
+import { useWorkspace } from '../App';
+import { useQuery } from '../hooks/useQuery';
+import { useScopedPage } from '../hooks/useScopedPage';
+import { Loading, Failure } from '../components/QueryState';
+import { SourceNote } from '../components/SourceNote';
+import { MetricTable, Notice, PageControls, PhasePanel } from '../components/ExplorerParts';
+import { AnalyticsChart } from '../components/AnalyticsChart';
+import { metricValue } from '../lib/metrics';
+
+function VenueRecord({id}:{id:number}) {
+  const {scope}=useWorkspace();const query=useQuery(`venue:${id}:${serialize(scope)}`,s=>api.venue(id,scope,s));
+  if(query.loading)return <Loading label="Loading venue record"/>;if(query.error)return <Failure error={query.error} retry={query.retry}/>;if(!query.data)return null;
+  const {data,meta}=query.data;
+  const chart=data.seasons.flatMap(r=>{const value=metricValue(r.metrics.average_first_innings_score);return value===null?[]:[{label:String(r.season),value}];});
+  return <section className="page-content" aria-label="Venue record"><article className="panel"><div className="panel-heading"><div><span className="section-kicker">THE GROUND IN CONTEXT</span><h2>{data.venue.name}</h2><p>{data.venue.city??'City not recorded'} · recorded first regulation innings, including curtailed/no-result scoring</p></div></div><MetricTable title="Selected venue metrics" first="Scope" columns={[{label:'Matches'},{label:'Mean first innings',decimals:2},{label:'Pooled run rate',decimals:2}]} rows={[{key:'selected',label:'Selected record',metrics:[data.metrics.matches,data.metrics.average_first_innings_score,data.metrics.pooled_run_rate]}]}/><div className="panel-subheading"><h3>First-innings scoring by season</h3><p>Available means only. Gaps are not filled with zero or another season’s value.</p></div><AnalyticsChart data={chart} unit="Mean runs" height={250}/><MetricTable title="Venue season trends" columns={[{label:'Matches'},{label:'Mean first innings',decimals:2},{label:'Pooled run rate',decimals:2}]} rows={data.seasons.map(r=>({key:String(r.season),label:String(r.season),metrics:[r.metrics.matches,r.metrics.average_first_innings_score,r.metrics.pooled_run_rate]}))}/></article><PhasePanel title="Venue regulation phase scoring" rows={data.phases}/><SourceNote meta={meta}/></section>;
+}
+export function VenueAnalyticsPage() {
+  const {scope,filters}=useWorkspace();const [sort,setSort]=useState<NonNullable<VenueOptions['sort']>>('matches');const [order,setOrder]=useState<'asc'|'desc'>('desc');const [venue,setVenue]=useState<number>();
+  const options={sort,order,page_size:25};const paging=useScopedPage(serialize(scope,options).toString());const query=useQuery(`venues:${serialize(scope,{...options,page:paging.page})}`,s=>api.venues(scope,{...options,page:paging.page},s));
+  return <div className="page-content"><Notice title="A scoring record, with no venue reputation label"><p>M04 venue index, classification, normalization references and chasing win percentage remain withheld. Mean first-innings score and pooled run rate are distinct quantities. Rates need ten selected matches after filtering; counts remain visible below that sample.</p></Notice><article className="panel"><div className="panel-heading"><div><span className="section-kicker">WHERE THE GAME IS PLAYED</span><h2>Venue records</h2><p>Grounds are canonical source identities, not inferred reputations.</p></div><div className="explorer-controls compact-controls"><label>Venue sort<select value={sort} onChange={e=>setSort(e.target.value as typeof sort)}><option value="matches">Matches</option><option value="average_first_innings_score">Mean first innings</option><option value="pooled_run_rate">Pooled run rate</option></select></label><label>Venue order<select value={order} onChange={e=>setOrder(e.target.value as typeof order)}><option value="desc">Highest first</option><option value="asc">Lowest first</option></select></label></div></div>{query.loading?<Loading label="Loading venue records"/>:query.error?<Failure error={query.error} retry={query.retry}/>:query.data&&<MetricTable title="Venue records" first="Ground" columns={[{label:'Matches'},{label:'Mean first innings',decimals:2},{label:'Pooled run rate',decimals:2}]} rows={query.data.data.items.map(r=>({key:String(r.venue.venue_id),label:<div className="entity-actions"><a className="text-link" href="#venue-detail-picker" onClick={()=>setVenue(r.venue.venue_id)}>{r.venue.name}</a><small>{r.venue.city??'City not recorded'}</small></div>,metrics:[r.metrics.matches,r.metrics.average_first_innings_score,r.metrics.pooled_run_rate]}))}/>}</article>
+    {!query.loading&&query.data&&<><PageControls pagination={query.data.data.pagination} onPage={paging.onPage} noun="venues"/><SourceNote meta={query.data.meta}/></>}
+    <div id="venue-detail-picker" className="explorer-controls scroll-target" tabIndex={-1}><label>Venue detail<select value={venue??''} onChange={e=>setVenue(e.target.value?Number(e.target.value):undefined)}><option value="">Choose a venue</option>{filters?.venues.map(v=><option key={v.venue_id} value={v.venue_id}>{v.name}</option>)}</select></label></div>{venue?<VenueRecord id={venue}/>:<p className="selection-hint">Choose a ground to inspect season and phase scoring.</p>}
+  </div>;
+}

@@ -1,0 +1,26 @@
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, expect, it, vi } from 'vitest';
+import { AppRoutes } from '../App';
+import { api } from '../api/client';
+import { EMPTY_SCOPE } from '../api/types';
+import { envelope, foundation, page, venueProfile } from '../test/explorerFixtures';
+afterEach(()=>vi.restoreAllMocks());
+it('paginates and sorts supported metrics, then shows sample limits without venue classifications',async()=>{
+  foundation();const record=venueProfile();
+  const venues=vi.spyOn(api,'venues').mockImplementation(async(_scope,options)=>envelope({...page([record],options.page,26),reference:record.reference}));
+  const venue=vi.spyOn(api,'venue').mockResolvedValue(envelope(record));
+  render(<MemoryRouter initialEntries={['/venues?season=2008']}><AppRoutes/></MemoryRouter>);
+  const user=userEvent.setup();await screen.findByRole('button',{name:'Next page'});
+  await user.click(screen.getByRole('button',{name:'Next page'}));
+  await waitFor(()=>expect(venues).toHaveBeenLastCalledWith({...EMPTY_SCOPE,season:[2008]},expect.objectContaining({page:2}),expect.any(AbortSignal)));
+  await user.selectOptions(screen.getByLabelText('Venue sort'),'pooled_run_rate');
+  await waitFor(()=>expect(venues).toHaveBeenLastCalledWith({...EMPTY_SCOPE,season:[2008]},expect.objectContaining({page:1,sort:'pooled_run_rate'}),expect.any(AbortSignal)));
+  await user.selectOptions(screen.getByLabelText('Venue detail'),'301');
+  await waitFor(()=>expect(venue).toHaveBeenLastCalledWith(301,{...EMPTY_SCOPE,season:[2008]},expect.any(AbortSignal)));
+  expect((await screen.findAllByLabelText('Minimum sample not met: 10 matches')).length).toBeGreaterThan(0);
+  expect(screen.queryByText('Batting-friendly')).not.toBeInTheDocument();
+  expect(screen.queryByText(/999,999/)).not.toBeInTheDocument();
+  expect(screen.queryByRole('option',{name:/classification|venue index/i})).not.toBeInTheDocument();
+});

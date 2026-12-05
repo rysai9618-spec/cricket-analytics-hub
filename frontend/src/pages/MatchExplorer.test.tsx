@@ -1,0 +1,41 @@
+import { render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, expect, it, vi } from 'vitest';
+import { AppRoutes } from '../App';
+import { api } from '../api/client';
+import { EMPTY_SCOPE } from '../api/types';
+import { envelope, foundation, matchDetail, page, playerA, profile } from '../test/explorerFixtures';
+import { recordedResult } from '../lib/matches';
+afterEach(()=>vi.restoreAllMocks());
+it('supports match sorting, pagination and shared-filter page reset',async()=>{
+  foundation();const matches=vi.spyOn(api,'matchList').mockImplementation(async(_scope,options)=>envelope(page([matchDetail()],options.page,26)));
+  render(<MemoryRouter initialEntries={['/matches']}><AppRoutes/></MemoryRouter>);
+  const user=userEvent.setup();await screen.findByRole('button',{name:'Next page'});
+  await user.click(screen.getByRole('button',{name:'Next page'}));
+  await waitFor(()=>expect(matches).toHaveBeenLastCalledWith(EMPTY_SCOPE,expect.objectContaining({page:2}),expect.any(AbortSignal)));
+  await user.selectOptions(screen.getByLabelText('Match order'),'asc');
+  await waitFor(()=>expect(matches).toHaveBeenLastCalledWith(EMPTY_SCOPE,expect.objectContaining({page:1,order:'asc'}),expect.any(AbortSignal)));
+  await user.selectOptions(screen.getByLabelText('Season'),'2009');await user.click(screen.getByRole('button',{name:'Apply filters'}));
+  await waitFor(()=>expect(matches).toHaveBeenLastCalledWith({...EMPTY_SCOPE,season:[2009]},expect.objectContaining({page:1,order:'asc'}),expect.any(AbortSignal)));
+});
+it('navigates from fixtures to full detail without passing list filters, separates super overs and links players',async()=>{
+  foundation();vi.spyOn(api,'matchList').mockResolvedValue(envelope(page([matchDetail()])));
+  const match=vi.spyOn(api,'match').mockResolvedValue(envelope(matchDetail()));
+  vi.spyOn(api,'player').mockResolvedValue(envelope(profile()));
+  render(<MemoryRouter initialEntries={['/matches?season=2008']}><AppRoutes/></MemoryRouter>);
+  const user=userEvent.setup();await user.click(await screen.findByRole('link',{name:'Fixture franchise A vs Fixture franchise B'}));
+  await waitFor(()=>expect(match).toHaveBeenLastCalledWith('fixture-1',expect.any(AbortSignal)));
+  expect(await screen.findByRole('region',{name:'Super-over innings'})).toBeVisible();
+  expect(screen.getByText('Unavailable in the current source')).toBeVisible();
+  expect(screen.getByText('Regulation tie · final winner: Fixture franchise A')).toBeVisible();
+  const regulation=screen.getByRole('region',{name:'Regulation innings'});
+  expect(within(regulation).getByText(/3.2 overs/)).toBeVisible();
+  await user.click(within(regulation).getByRole('link',{name:playerA.name}));
+  expect(await screen.findByRole('heading',{name:playerA.name})).toBeVisible();
+});
+it('keeps ties and no-results distinct without inventing a winner',()=>{
+  const original=matchDetail();
+  expect(recordedResult({...original,winner:null})).toBe('Regulation tie · no final winner recorded');
+  expect(recordedResult({...original,regulation_result:'no_result',winner:null})).toBe('No result');
+});

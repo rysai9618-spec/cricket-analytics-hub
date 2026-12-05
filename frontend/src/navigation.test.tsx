@@ -1,0 +1,25 @@
+import { render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, expect, it, vi } from 'vitest';
+import { AppRoutes } from './App';
+import { api } from './api/client';
+import { EMPTY_SCOPE } from './api/types';
+import { envelope, foundation, page } from './test/explorerFixtures';
+afterEach(()=>vi.restoreAllMocks());
+it('navigates through the mobile menu, preserves fixture filters and updates active navigation',async()=>{
+  foundation();vi.spyOn(api,'players').mockResolvedValue(envelope(page([])));
+  const matches=vi.spyOn(api,'matchList').mockResolvedValue(envelope(page([])));
+  render(<MemoryRouter initialEntries={['/players?season=2008&team_id=101']}><AppRoutes/></MemoryRouter>);
+  const user=userEvent.setup();await screen.findByText('No matching players');
+  await user.click(screen.getByRole('button',{name:'Open navigation'}));
+  const dialog=screen.getByRole('dialog',{name:'Workspace navigation'});
+  const link=within(dialog).getByRole('link',{name:'Match Explorer'});
+  expect(link).toHaveAttribute('href','/matches?season=2008&team_id=101');
+  await user.click(link);
+  expect(await screen.findByText('No recorded fixtures')).toBeVisible();
+  expect(dialog).not.toHaveAttribute('open');
+  await waitFor(()=>expect(matches).toHaveBeenCalledWith({...EMPTY_SCOPE,season:[2008],team_id:[101]},expect.objectContaining({page:1}),expect.any(AbortSignal)));
+  expect(screen.getByRole('link',{name:'Match Explorer'})).toHaveAttribute('aria-current','page');
+  expect(document.activeElement).toBe(document.getElementById('main-content'));
+});

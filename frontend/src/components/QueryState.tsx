@@ -1,0 +1,5 @@
+import { AlertCircle, BarChart3, RefreshCw } from 'lucide-react';
+import type { ApiError } from '../api/client';
+export function Loading({label='Loading project data'}:{label?:string}) { return <div role="status" aria-live="polite" className="loading-state"><div className="skeleton-line"/><div className="skeleton-line short"/><div className="skeleton-chart"/><span>{label}…</span></div>; }
+export function Failure({error,retry}:{error:ApiError;retry:()=>void}) { return <div role="alert" className="empty-state error-state"><AlertCircle size={28}/><h3>Data couldn’t be loaded</h3><p>{error.message}</p>{error.requestId&&<small>Request {error.requestId}</small>}<button className="button" onClick={retry}><RefreshCw size={15}/>Try again</button></div>; }
+export function Empty({title='No records for this selection',message='Try a different season, team, venue or date range.'}:{title?:string;message?:string}) { return <div className="empty-state"><BarChart3 size={28}/><h3>{title}</h3><p>{message}</p></div>; }

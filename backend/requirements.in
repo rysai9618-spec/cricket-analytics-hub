@@ -1,0 +1,8 @@
+# CPython 3.14 / Windows runtime and HTTP test dependencies. No analytics imports.
+fastapi>=0.118.3,<1
+pydantic>=2.12,<3
+uvicorn>=0.37,<1
+SQLAlchemy>=2.0,<3
+PyMySQL[rsa]>=1.1,<2
+python-dotenv>=1.1,<2
+httpx>=0.28,<1
